@@ -7,8 +7,8 @@ import '../model/hero_item.dart';
 class MotionPicker {
   MotionPicker({
     Stream<UserAccelerometerEvent>? events,
-    this.threshold = 12.0,
-    this.minInterval = const Duration(milliseconds: 1500),
+    this.threshold = 6.0,
+    this.minInterval = const Duration(milliseconds: 1200),
     Random? random,
   })  : _events = events,
         _random = random ?? Random();
