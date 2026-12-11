@@ -23,12 +23,8 @@ class HeroApiService {
       );
     }
 
-    final baseUri = Uri.parse(projectUrl);
-    final uri = baseUri.replace(
-      path: '${baseUri.path.endsWith('/') ? baseUri.path.substring(0, baseUri.path.length - 1) : baseUri.path}/rest/v1/hero_extras',
-      queryParameters: const {
-        'select': 'hero_id,nombre,imagen_url,team,extra_info,estadisticas',
-      },
+    final uri = Uri.parse(projectUrl).resolve(
+      '/rest/v1/hero_extras?select=hero_id,nombre,imagen_url,team,extra_info,estadisticas',
     );
 
     final response = await _client.get(
